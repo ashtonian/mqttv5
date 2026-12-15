@@ -6,8 +6,6 @@ name: bench
 # results directory is uploaded with the conditions it ran under; compare
 # runs with benchstat, and publish numbers only from a documented quiet
 # host (see benchmarks/README.md).
-#
-# The codec micro-benchmarks run on every change in bench-codec.yml.
 
 on:
   workflow_dispatch:

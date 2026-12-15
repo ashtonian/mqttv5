@@ -44,7 +44,7 @@ go -C benchmarks run ./cmd/benchtab README.md ../README.md
 |---|---|---|
 | `ci.yml` | every pull request and push to `master`; 04:23 UTC; by hand | A scope job, then the jobs the change needs: golangci-lint; tidy, vet and race tests (`scripts/test-module.sh`); build and govulncheck (`scripts/build-module.sh`), each over the affected packages of the modules go.work uses (`scripts/each-module.sh`); and `conformance.yml`. The schedule and a manual run check everything. |
 | `conformance.yml` | called by `ci.yml` and `release.yml` | The broker suite against mosquitto, then every example. |
-| `bench-codec.yml` | pull requests and pushes that touch `wire/` or the codec benchmarks | One short sample per benchmark on a pull request; the full sweep, recorded in the `gh-pages` history, on a push. See [benchmarks/README.md](benchmarks/README.md#in-ci). |
+| `artifacts.yml` | by hand | Verify runner storage access and compare restored bytes. |
 | `nightly.yml` | 02:41 UTC, and by hand | The model-based tests with new seeds every night; the full broker suite and soak unless they already passed on the same commit. See [conformance/README.md](conformance/README.md). |
 | `release.yml` | a `v*` tag | The `ci.yml` module checks over every package and `conformance.yml` on the tag, a proxy install check, then the GitHub release. |
 
