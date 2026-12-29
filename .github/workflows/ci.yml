@@ -94,10 +94,7 @@ jobs:
         uses: ashtonian/go-ci-actions/acceptance@c63d9571ed124c72721f9cbc026e75de9280e5fb # v1.24.0
         with:
           mode: verify
-          required: ${{ steps.scope.outputs.jobs }}
-          base: ${{ steps.scope.outputs.base }}
-          selections: ${{ steps.scope.outputs.selections }}
-          parent-selections: ${{ steps.scope.outputs.parent-selections }}
+          scope: ${{ steps.scope.outputs.outputs-file }}
           variables: ${{ toJSON(vars) }}
   lint:
     name: lint (affected modules)
