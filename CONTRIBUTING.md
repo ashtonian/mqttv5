@@ -51,7 +51,7 @@ go -C benchmarks run ./cmd/benchtab README.md ../README.md
 ### What a change runs
 
 `ci.yml`'s `scope` job
-([go-ci-actions scope](https://github.com/ashtonian/go-ci-actions#change-scope))
+([go-ci-actions scope](https://github.com/ashtonian/go-ci-actions/blob/main/docs/scope.md))
 decides which jobs a change needs and which packages they check.
 
 - **Packages.** The affected packages are the ones holding a changed file plus
@@ -72,11 +72,14 @@ decides which jobs a change needs and which packages they check.
 - **Reuse on merge.** A pull request's run ends with `record validation`,
   which stores a receipt of the tested merge commit's tree, the jobs that
   passed and the packages each checked (the scope's `selections`)
-  ([go-ci-actions acceptance](https://github.com/ashtonian/go-ci-actions#push-acceptance)).
+  ([go-ci-actions acceptance](https://github.com/ashtonian/go-ci-actions/blob/main/docs/acceptance.md)).
   When the merge commit has that tree, the pull request run passed within
   six hours and the push's base (the last green `ci` run on `master`) is
   green, the push skips each job of its own scope that passed in the pull
-  request on at least the packages the push needs, and runs the rest. A
+  request on at least the packages the push needs, and runs the rest. When
+  another merge landed first, the pull request's run checked its head merged
+  into an older `master`, and a job is skipped only when what differs between
+  the two trees leaves the packages it checks alone. A
   squash or rebase merge, a direct push, a re-run or a stale pull request
   run runs its scoped jobs instead. The scope
   job's log names the reason for each decision.
