@@ -973,27 +973,9 @@ with 100 cut-and-recover cycles; the others adapt the iteration count to
 
 ### In CI
 
-- [`bench-codec.yml`](../.github/workflows/bench-codec.yml) runs the
-  codec benchmarks on every push and pull request that touches `wire/`
-  or the codec benchmarks, and keeps their history with
-  [github-action-benchmark](https://github.com/benchmark-action/github-action-benchmark):
-  a chart per benchmark at `https://<owner>.github.io/<repo>/dev/bench/`
-  and a comment on each pull request, flagged when a benchmark is 1.5×
-  slower than the last entry on `master`. A push to `master` records five
-  2 s samples per benchmark (about 15 minutes); a pull request runs one
-  500 ms sample, a twentieth of that benchmark time, for the comment, so
-  its numbers are noisier than the history they are compared with. A regression never fails the
-  build: shared runners are too noisy for that. The history lives on the
-  `gh-pages` branch, which has to exist before the first run; until it
-  does, the workflow runs the benchmarks and says they are not tracked.
-  Create it once, then enable GitHub Pages on it for the chart:
-
-  ```bash
-  git switch --orphan gh-pages
-  git commit --allow-empty -m "Benchmark history"
-  git push origin gh-pages
-  git switch -
-  ```
+- Measure codec changes on demand from the repository root with
+  `go -C benchmarks test -run '^$' -bench '^Benchmark(Decode|Encode)' -benchmem -benchtime=2s -count=5 ./...`.
+  Compare the output from each revision on the same quiet host with benchstat.
 - [`bench.yml`](../.github/workflows/bench.yml) runs the four end-to-end
   recordings above on demand (`gh workflow run bench.yml`) and uploads
   `results/` as an artifact. Shared runners are not a quiet host; use
